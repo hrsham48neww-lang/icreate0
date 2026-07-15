@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Special Birthday for Cellaa😍</title>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght=400;600;800&family=Poppins:wght=400;600;700&display=swap" rel="stylesheet">
+    
+    <style id="themeStyle">
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: 'SF Pro Display', 'Poppins', -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #90caf9 100%);
+            overflow: hidden;
+            position: relative;
+            padding: 16px;
+            transition: background 0.8s ease;
+        }
+
+        /* LATAR BELAKANG BLOB JALAN FLUID */
+        .blob-pink, .blob-blue {
+            position: absolute; 
+            width: 320px; 
+            height: 320px; 
+            border-radius: 50%;
+            filter: blur(60px); 
+            -webkit-filter: blur(60px);
+            z-index: 1; 
+            opacity: 0.5;
+            transform: translate3d(0,0,0);
+            will-change: transform;
+            animation: floatAnimation 12s ease-in-out infinite alternate;
+        }
+        .blob-pink { background: radial-gradient(circle, #ffcbd1 0%, #ff9ebb 100%); top: 5%; left: -5%; }
+        .blob-blue { background: radial-gradient(circle, #c3dafb 0%, #90caf9 100%); bottom: 10%; right: -5%; animation-delay: -6s; }
+        
+        @keyframes floatAnimation { 
+            0% { transform: translate3d(0, 0, 0); } 
+            100% { transform: translate3d(25px, 20px, 0); } 
+        }
+        
+        /* DESAIN KARTU LIQUID GLASS TEBAL UTAMA */
+        .card-container {
+            position: relative; 
+            z-index: 10; 
+            width: 100%; 
+            max-width: 380px; 
+            padding: 32px 22px 25px;
+            border-radius: 28px; 
+            background: rgba(255, 255, 255, 0.62); 
+            backdrop-filter: blur(20px) saturate(210%);
+            -webkit-backdrop-filter: blur(20px) saturate(210%); 
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 12px 35px rgba(144, 202, 249, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.5); 
+            text-align: center; 
+            overflow: hidden;
+            transform: translate3d(0,0,0);
+        }
+
+        .ribbon {
+            position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff9ebb, #90caf9); color: white; padding: 5px 18px;
+            border-radius: 20px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; white-space: nowrap; z-index: 12;
+            box-shadow: 0 3px 10px rgba(255, 158, 187, 0.25);
+        }
+
+        .page { display: none; animation: fadeIn 0.35s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.97) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        
+        .cake-container { width: 90px; height: 90px; margin: 20px auto 12px; transform: translate3d(0,0,0); }
+        .flame { animation: flicker 0.5s ease-in-out infinite alternate; transform-origin: center bottom; will-change: transform; }
+        @keyframes flicker { 0% { transform: scale(1) rotate(-1deg); fill: #ffd700; } 100% { transform: scale(1.1) rotate(1deg); fill: #ff5500; } }
+        
+        .title { font-size: 1.85rem; font-weight: 800; margin-bottom: 12px; background: linear-gradient(135deg, #ec4899, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px; }
+        .message { color: #4a5568; font-size: 0.9rem; line-height: 1.55; margin-bottom: 22px; padding: 0 4px; }
+        
+        .btn-wish {
+            width: 100%; padding: 13px; border: none; border-radius: 15px;
+            background: linear-gradient(135deg, rgba(255, 158, 187, 0.9), rgba(144, 202, 249, 0.9));
+            color: white; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: transform 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 5px 15px rgba(144, 202, 249, 0.25);
+        }
+        .btn-wish:active { transform: scale(0.98); }
+        
+        /* BINGKAI MULTI-PHOTO SLIDER */
+        .gallery-container { 
+            margin: 20px auto; position: relative; width: 100%; height: 250px; 
+            border-radius: 18px; overflow: hidden; background: #fff; 
+            display: flex; justify-content: center; align-items: center; 
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+        .slide-frame {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            opacity: 0; transition: opacity 0.6s ease-in-out;
+            z-index: 1;
+        }
+        .slide-frame.active { opacity: 1; z-index: 2; }
+        .slide-frame img { width: 100%; height: 100%; object-fit: cover; }
+        .photo-placeholder { color: #888; font-size: 0.85rem; padding: 20px; z-index: 3; position: absolute; text-align: center; }
+        
+        /* GAME MINIMALIS */
+        .game-grid { display: grid; grid-template-columns: repeat(3, 85px); gap: 10px; justify-content: center; margin: 18px 0; }
+        .game-card { width: 85px; height: 85px; background: rgba(255,255,255,0.7); border-radius: 14px; display: flex; justify-content: center; align-items: center; font-size: 1.75rem; cursor: pointer; border: 1px solid rgba(255,255,255,0.8); transition: transform 0.2s; user-select: none; }
+        .game-card.flipped { background: rgba(255,255,255,0.95); }
+        .game-card.matched { background: rgba(200, 230, 201, 0.85); opacity: 0.65; }
+        
+        .wish-textarea { width: 100%; height: 110px; padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.8); background: rgba(255,255,255,0.6); font-family: inherit; font-size: 0.9rem; resize: none; outline: none; margin-bottom: 18px; color: #1e3a8a; }
+        .quote-style { font-size: 0.8rem; color: #718096; font-style: italic; margin-top: 15px; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 8px; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://files.catbox.moe/spt69g.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="blob-pink" id="blobP"></div>
+    <div class="blob-blue" id="blobB"></div>
+
+    <div class="card-container">
+        <div class="ribbon" id="topRibbon">✨ Special Day For Cella ✨</div>
+
+        <div class="page active" id="page1">
+            <div class="cake-container">
+                <svg viewBox="0 0 100 100">
+                    <rect x="47" y="15" width="6" height="15" rx="2" fill="#ffd700" />
+                    <path d="M50,5 C52,10 48,12 50,15 C52,12 48,10 50,5 Z" class="flame" />
+                    <path d="M25,40 Q50,35 75,40 L75,50 Q50,55 25,50 Z" fill="#fff" />
+                    <rect x="25" y="48" width="50" height="15" rx="5" fill="#ffb6c1" />
+                    <rect x="20" y="63" width="60" height="20" rx="5" fill="#a8c3f4" />
+                    <ellipse cx="50" cy="83" rx="38" ry="6" fill="#e0e0e0" />
+                </svg>
+            </div>
+            <h1 class="title">Happy Birthday Cellaa😍</h1>
+            <p class="message">Selamat ulang tahun buat orang paling spesial! semoga hari ini membawakan banyak kebahagiaan manis seperti wajah cantii muu yuk klik ada kejutann lho 🌸✨</p>
+            <button class="btn-wish" id="btnPage1">berhentyiii jngn lanjyutt ➡️</button>
+        </div>
+
+        <div class="page" id="page2">
+            <h2 class="title" style="font-size: 1.6rem; margin-top:15px;">iii cantiiiii ✨</h2>
+            <div class="gallery-container" id="sliderContainer">
+                <div class="photo-placeholder" id="placeholderTxt">Menunggu Operator mengunggah foto... 📸</div>
+            </div>
+            <button class="btn-wish" id="btnPage2"> kita Main Game Yuk! 🎮</button>
+        </div>
+
+        <div class="page" id="page3">
+            <h2 class="title" style="font-size: 1.5rem; margin-top:15px;">Match Sela's Emojis! 🧩</h2>
+            <p style="color:#555; font-size:0.8rem; margin-bottom:12px;">Temukan sepasang emoji pelangi, hati, atau kue tersembunyi!</p>
+            <div class="game-grid" id="gameGrid"></div>
+            <button class="btn-wish" id="btnGoToWish" style="display:none;">Kamu Menang! Lanjut ➡️</button>
+        </div>
+
+        <div class="page" id="page4">
+            <h2 class="title" style="font-size: 1.5rem; margin-top:15px;">Make A Wish 🎂</h2>
+            <p class="message" style="margin-bottom:12px;">SELAA isiii harapanmuu atau doa km di kotak bawah ya...</p>
+            <textarea class="wish-textarea" id="cellaWishInput" placeholder="Tulis harapanmu di sini, Sela..."></textarea>
+            <button class="btn-wish" id="btnSubmitWish">Simpan 🌸</button>
+        </div>
+
+        <div class="page" id="page5">
+            <div class="cake-container" style="width:60px; height:60px; font-size: 2.5rem; line-height: 60px;">🎉</div>
+            <h2 class="title" style="font-size: 1.6rem;">Aamiin Allahumma Aamiin 💖</h2>
+            <p class="message">Harapan indahmu sudah tersimpan di dalam web ini. Semoga kamuu sel selalu diberikan kesehatan, kelancaran di setiap langkah, dikelilingi orang tersayang, dan selalu bahagia setiap hari! I will support you sela . 🥰🎈</p>
+            <p class="quote-style">by Irham Maulana</p>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAXQmaMBXslbk8ts9ZWOm62HPQfcfWfi7I",
+            authDomain: "untuksela-2b556.firebaseapp.com",
+            databaseURL: "https://untuksela-2b556-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "untuksela-2b556",
+            storageBucket: "untuksela-2b556.firebasestorage.app",
+            messagingSenderId: "560148762426",
+            appId: "1:560148762426:web:4d49697c5c4e44284d0a03",
+            measurementId: "G-6RG7N81DMT"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // --- BIND AUDIO AUTO-PLAY ---
+        function forcePlayAudio() {
+            const audio = document.getElementById('bgMusic');
+            if(audio && audio.paused) { audio.play().catch(() => {}); }
+        }
+        window.addEventListener('click', forcePlayAudio);
+        window.addEventListener('touchstart', forcePlayAudio);
+
+        // --- SISTEM TEMA REAL-TIME ---
+        onValue(ref(database, 'theme_settings'), (snapshot) => {
+            const data = snapshot.val();
+            if(data && data.color) {
+                const b = document.body;
+                const bp = document.getElementById('blobP');
+                const bb = document.getElementById('blobB');
+                if(data.color === 'blue') {
+                    b.style.background = "linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #90caf9 100%)";
+                    bp.style.background = "radial-gradient(circle, #c3dafb 0%, #a0cffb 100%)";
+                    bb.style.background = "radial-gradient(circle, #bae6fd 0%, #90caf9 100%)";
+                } else if(data.color === 'pink') {
+                    b.style.background = "linear-gradient(135deg, #fce7f3 0%, #fbcfe8 50%, #f472b6 100%)";
+                    bp.style.background = "radial-gradient(circle, #fde2e4 0%, #ffb3c1 100%)";
+                    bb.style.background = "radial-gradient(circle, #fae0e4 0%, #ff9ebb 100%)";
+                } else if(data.color === 'mix') {
+                    b.style.background = "linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 50%, #c084fc 100%)";
+                    bp.style.background = "radial-gradient(circle, #ffcbd1 0%, #ff9ebb 100%)";
+                    bb.style.background = "radial-gradient(circle, #c3dafb 0%, #90caf9 100%)";
+                }
+            }
+        });
+
+        // --- NAVIGASI HALAMAN ---
+        window.nextPage = function(pageNumber) {
+            forcePlayAudio();
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+            
+            const ribbon = document.getElementById('topRibbon');
+            ribbon.innerText = (pageNumber === 1) ? "✨ Special Day For Cella ✨" : "✨ Special Day For Sela ✨";
+            
+            if(pageNumber === 2) { startPhotoSlider(); }
+            if(pageNumber === 3) { initGame(); }
+        }
+
+        // --- SISTEM GET MULTI-PHOTO SLIDER ---
+        let sliderInterval = null;
+        let photosList = [];
+
+        onValue(ref(database, 'sela_photos'), (snapshot) => {
+            const data = snapshot.val();
+            const sliderContainer = document.getElementById('sliderContainer');
+            
+            // Simpan data foto default lama jika database kosong
+            if(data && data.list && data.list.length > 0) {
+                photosList = data.list;
+                sliderContainer.innerHTML = ''; 
+                
+                photosList.forEach((srcBase64, idx) => {
+                    const frame = document.createElement('div');
+                    frame.classList.add('slide-frame');
+                    if(idx === 0) frame.classList.add('active');
+                    
+                    const img = document.createElement('img');
+                    img.src = srcBase64;
+                    img.alt = "Sela " + idx;
+                    
+                    frame.appendChild(img);
+                    sliderContainer.appendChild(frame);
+                });
+                if(document.getElementById('page2').classList.contains('active')) { startPhotoSlider(); }
+            } else {
+                sliderContainer.innerHTML = `
+                    <div class="photo-placeholder" id="placeholderTxt">Menunggu Operator mengunggah foto... 📸</div>
+                    <div class="slide-frame active"><img src="https://picsum.photos/400/300?random=1"></div>
+                    <div class="slide-frame"><img src="https://picsum.photos/400/300?random=2"></div>
+                `;
+                photosList = ["1", "2"];
+            }
+        });
+
+        function startPhotoSlider() {
+            const frames = document.querySelectorAll('.slide-frame');
+            if (frames.length <= 1) return;
+            
+            if (sliderInterval) clearInterval(sliderInterval);
+            let currentSlide = 0;
+            
+            sliderInterval = setInterval(() => {
+                if(frames[currentSlide]) frames[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % frames.length;
+                if(frames[currentSlide]) frames[currentSlide].classList.add('active');
+            }, 3000);
+        }
+
+        // --- MINIGAME CODE ---
+        const emojis = ['🎂', '💖', '🌈', '🎂', '💖', '🌈'];
+        let shuffledEmojis = [];
+        let selectedCards = [];
+        let matchedCount = 0;
+
+        function initGame() {
+            const grid = document.getElementById('gameGrid');
+            grid.innerHTML = '';
+            shuffledEmojis = [...emojis].sort(() => 0.5 - Math.random());
+            selectedCards = [];
+            matchedCount = 0;
+            document.getElementById('btnGoToWish').style.display = 'none';
+
+            for(let i=0; i<6; i++) {
+                const card = document.createElement('div');
+                card.classList.add('game-card');
+                card.dataset.index = i;
+                card.innerText = '❓';
+                card.addEventListener('click', handleCardClick);
+                grid.appendChild(card);
+            }
+        }
+
+        function handleCardClick(e) {
+            const card = e.target;
+            const index = card.dataset.index;
+            if (selectedCards.length >= 2 || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+            card.innerText = shuffledEmojis[index];
+            card.classList.add('flipped');
+            selectedCards.push(card);
+
+            if (selectedCards.length === 2) {
+                const [card1, card2] = selectedCards;
+                if (shuffledEmojis[card1.dataset.index] === shuffledEmojis[card2.dataset.index]) {
+                    card1.classList.add('matched');
+                    card2.classList.add('matched');
+                    matchedCount += 2;
+                    selectedCards = [];
+                    if (matchedCount === emojis.length) {
+                        document.getElementById('btnGoToWish').style.display = 'block';
+                    }
+                } else {
+                    setTimeout(() => {
+                        card1.innerText = '❓';
+                        card2.innerText = '❓';
+                        card1.classList.remove('flipped');
+                        card2.classList.remove('flipped');
+                        selectedCards = [];
+                    }, 500);
+                }
+            }
+        }
+
+        // --- SUBMIT HARAPAN SELA ---
+        document.getElementById('btnSubmitWish').addEventListener('click', function() {
+            const wishText = document.getElementById('cellaWishInput').value;
+            if(!wishText.trim()) { alert("Isi doamu dulu yaa Selaa... ✨"); return; }
+            
+            set(ref(database, 'sela_wish'), { text: wishText })
+            .then(() => nextPage(5))
+            .catch((err) => alert("Gagal mengirim ke operator: " + err.message));
+        });
+
+        // --- EVENT NAVIGATION TRIGGERS ---
+        document.getElementById('btnPage1').addEventListener('click', () => nextPage(2));
+        document.getElementById('btnPage2').addEventListener('click', () => nextPage(3));
+        document.getElementById('btnGoToWish').addEventListener('click', () => nextPage(4));
+    </script>
+</body>
+</html>
